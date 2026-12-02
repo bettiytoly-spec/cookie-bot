@@ -14,7 +14,10 @@ async def get_google_cookies(email, password):
         browser = await p.chromium.launch(headless=True) 
         context = await browser.new_context()
         page = await context.new_page()
+        
+        # Tambahan stealth agar tidak terdeteksi bot
         await stealth_async(page)
+        
         try:
             await page.goto("https://accounts.google.com/")
             await page.fill('input[type="email"]', email)
@@ -23,6 +26,7 @@ async def get_google_cookies(email, password):
             await page.fill('input[type="password"]', password)
             await page.click('button[type="button"]')
             await page.wait_for_timeout(5000)
+            
             if "mail.google.com" in page.url or "myaccount.google.com" in page.url:
                 cookies = await context.cookies()
                 cookie_string = ""
