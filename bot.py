@@ -4,7 +4,6 @@ import asyncio
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 from playwright.async_api import async_playwright
-from playwright_stealth import stealth_async
 
 # GANTI DENGAN TOKEN BARU DARI BOTFATHER
 TOKEN = "9193069201:AAG6ChUnEaZMPStUcnug_z77RKqiW7J8Lio"
@@ -14,9 +13,6 @@ async def get_google_cookies(email, password):
         browser = await p.chromium.launch(headless=True) 
         context = await browser.new_context()
         page = await context.new_page()
-        
-        # Tambahan stealth agar tidak terdeteksi bot
-        await stealth_async(page)
         
         try:
             await page.goto("https://accounts.google.com/")
