@@ -6,7 +6,7 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 from playwright.async_api import async_playwright
 
 # GANTI DENGAN TOKEN BARU DARI BOTFATHER
-TOKEN = "MASUKKAN_TOKEN_BOT_KAMU_DISINI"
+TOKEN = "9193069201:AAG6ChUnEaZMPStUcnug_z77RKqiW7J8Lio"
 
 async def get_google_cookies(email, password):
     async with async_playwright() as p:
