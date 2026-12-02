@@ -1,2 +1,5 @@
 python-telegram-bot
 playwright
+python-telegram-bot
+playwright
+playwright-stealth
